@@ -17,7 +17,7 @@ export function Toast({ toast }: { toast: ToastData | null }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            className="rounded-full border border-line bg-paper/95 px-5 py-2.5 text-center text-sm text-ink shadow-soft backdrop-blur"
+            className="theme-paper rounded-full border border-line bg-paper/95 px-5 py-2.5 text-center text-sm text-ink shadow-soft backdrop-blur"
           >
             {toast.text}
           </motion.div>

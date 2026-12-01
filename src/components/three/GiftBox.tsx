@@ -115,13 +115,13 @@ export function GiftBox({
   const mats = useMemo(() => {
     const interior = new THREE.MeshStandardMaterial({
       color: '#4a3417',
-      emissive: '#f2b14d',
+      emissive: '#ff9a3c',
       emissiveIntensity: 0.1,
       roughness: 0.9,
     });
     const wall = new THREE.MeshStandardMaterial({
       color: '#8a6534',
-      emissive: '#e7a548',
+      emissive: '#f08a35',
       emissiveIntensity: 0.05,
       roughness: 0.9,
     });

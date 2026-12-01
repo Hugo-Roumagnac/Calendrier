@@ -4,13 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        linen: '#F6F3EC',
-        ivory: '#FBF8F2',
-        paper: '#FFFDF8',
-        ink: '#2B2620',
-        muted: '#8C8274',
-        line: '#E7E0D2',
-        copper: '#C0623F',
+        // Valeurs définies dans src/index.css (:root = nuit d'hiver, .theme-paper = papier crème)
+        linen: 'rgb(var(--c-linen) / <alpha-value>)',
+        ivory: 'rgb(var(--c-ivory) / <alpha-value>)',
+        paper: 'rgb(var(--c-paper) / <alpha-value>)',
+        ink: 'rgb(var(--c-ink) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        line: 'rgb(var(--c-line) / <alpha-value>)',
+        copper: 'rgb(var(--c-copper) / <alpha-value>)',
         pine: '#1F4A39',
         brick: '#B0432E',
         kraft: '#D8C3A1',

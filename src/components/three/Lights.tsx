@@ -1,11 +1,13 @@
-/** Éclairage doux et chaud, sans HDR externe (aucun téléchargement). */
+/** Éclairage chaud (bougie / feu de cheminée) avec un léger contre-jour bleu d'hiver. */
 export function SoftLights({ strength = 1 }: { strength?: number }) {
   return (
     <>
-      <hemisphereLight args={['#fff8ec', '#d6c3a2', 1.1 * strength]} />
-      <ambientLight color="#fff1dc" intensity={0.45 * strength} />
-      <directionalLight position={[-4, 9, 7]} intensity={1.9 * strength} color="#fff4e2" />
-      <directionalLight position={[6, 3, -3]} intensity={0.4 * strength} color="#ffe4c0" />
+      <hemisphereLight args={['#ffe0b0', '#2a3a5c', 1.0 * strength]} />
+      <ambientLight color="#ffd9a8" intensity={0.35 * strength} />
+      {/* lumière principale chaude */}
+      <directionalLight position={[-4, 9, 7]} intensity={2.1 * strength} color="#ffcf94" />
+      {/* contre-jour froid, bleu nuit */}
+      <directionalLight position={[6, 4, -6]} intensity={0.9 * strength} color="#7fa2dd" />
     </>
   );
 }

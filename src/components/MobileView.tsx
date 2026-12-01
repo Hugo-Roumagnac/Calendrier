@@ -75,7 +75,7 @@ export function MobileView({ advent, day, onDayChange, shake, onSelect }: Props)
             animate={{ opacity: 1, y: 0, rotate: -3 }}
             exit={{ opacity: 0, y: 8, rotate: -1 }}
             transition={{ type: 'spring', stiffness: 260, damping: 24, delay: opened ? 0.35 : 0.1 }}
-            className="paper-note pointer-events-auto w-[58%] max-w-[230px] px-4 pb-5 pt-4 text-center"
+            className="theme-paper paper-note pointer-events-auto w-[58%] max-w-[230px] px-4 pb-5 pt-4 text-center"
           >
             <span className="block font-serif text-[17px] leading-tight text-ink">
               {opened ? gift.title : 'Un petit mot doux pour aujourd’hui…'}
@@ -107,7 +107,7 @@ export function MobileView({ advent, day, onDayChange, shake, onSelect }: Props)
           whileTap={{ scale: 0.97 }}
           onClick={openFromButton}
           className={`flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium shadow-soft transition ${
-            unlocked ? 'bg-pine text-[#F3EBDD] hover:bg-[#173a2c]' : 'bg-[#e9e2d4] text-muted'
+            unlocked ? 'bg-pine text-[#F3EBDD] hover:bg-[#173a2c]' : 'bg-white/10 text-muted'
           }`}
         >
           {ctaLabel}
@@ -223,7 +223,7 @@ function ArrowButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={label}
-      className="grid h-9 w-9 place-items-center rounded-full text-2xl leading-none text-muted transition enabled:hover:bg-black/5 enabled:hover:text-ink disabled:opacity-25"
+      className="grid h-9 w-9 place-items-center rounded-full text-2xl leading-none text-muted transition enabled:hover:bg-white/10 enabled:hover:text-ink disabled:opacity-25"
     >
       {children}
     </button>

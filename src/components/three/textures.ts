@@ -43,8 +43,8 @@ export function getGlowTexture() {
   if (glowTex) return glowTex;
   const [c, ctx] = makeCanvas(256);
   const g = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  g.addColorStop(0, 'rgba(255,236,170,1)');
-  g.addColorStop(0.22, 'rgba(250,200,110,0.85)');
+  g.addColorStop(0, 'rgba(255,225,150,1)');
+  g.addColorStop(0.22, 'rgba(255,175,80,0.85)');
   g.addColorStop(0.55, 'rgba(215,150,60,0.35)');
   g.addColorStop(1, 'rgba(160,100,30,0)');
   ctx.fillStyle = g;
@@ -74,9 +74,9 @@ export function getShadowTexture() {
   if (shadowTex) return shadowTex;
   const [c, ctx] = makeCanvas(128);
   const g = ctx.createRadialGradient(64, 64, 6, 64, 64, 64);
-  g.addColorStop(0, 'rgba(70,50,25,0.55)');
-  g.addColorStop(0.5, 'rgba(70,50,25,0.22)');
-  g.addColorStop(1, 'rgba(70,50,25,0)');
+  g.addColorStop(0, 'rgba(0,5,15,0.6)');
+  g.addColorStop(0.5, 'rgba(0,5,15,0.25)');
+  g.addColorStop(1, 'rgba(0,5,15,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 128, 128);
   shadowTex = finalize(c);

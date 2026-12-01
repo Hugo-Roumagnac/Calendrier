@@ -3,6 +3,30 @@
 @tailwind utilities;
 
 @layer base {
+  /* Thème « nuit d'hiver » (bleu foncé) */
+  :root {
+    --c-linen: 13 24 41;
+    --c-ivory: 19 33 55;
+    --c-paper: 27 43 68;
+    --c-ink: 243 235 221;
+    --c-muted: 158 170 190;
+    --c-line: 44 61 89;
+    --c-copper: 228 158 108;
+    color-scheme: dark;
+  }
+  /* Zones en papier crème (mot doux, petit papier, notifications, Mode Test) */
+  .theme-paper {
+    --c-linen: 246 243 236;
+    --c-ivory: 251 248 242;
+    --c-paper: 255 253 248;
+    --c-ink: 43 38 32;
+    --c-muted: 140 130 116;
+    --c-line: 231 224 210;
+    --c-copper: 192 98 63;
+    color: rgb(var(--c-ink));
+    color-scheme: light;
+  }
+
   html,
   body,
   #root {
@@ -11,8 +35,8 @@
   body {
     @apply bg-linen font-sans text-ink antialiased;
     background-image:
-      radial-gradient(1200px 600px at 15% -10%, rgba(255, 255, 255, 0.7), transparent 60%),
-      radial-gradient(900px 500px at 110% 110%, rgba(222, 205, 175, 0.35), transparent 60%);
+      radial-gradient(1100px 600px at 50% -10%, rgba(70, 105, 160, 0.35), transparent 65%),
+      radial-gradient(900px 500px at 50% 115%, rgba(230, 160, 80, 0.12), transparent 60%);
     background-attachment: fixed;
     -webkit-tap-highlight-color: transparent;
   }
@@ -48,7 +72,7 @@
     bottom: 0;
     width: 22px;
     height: 22px;
-    background: linear-gradient(135deg, #e9dcc2 0%, #e9dcc2 50%, #f6f3ec 50%);
+    background: linear-gradient(135deg, #e9dcc2 0%, #e9dcc2 50%, #0d1829 50%);
     border-top-left-radius: 3px;
     box-shadow: -2px -2px 4px rgba(60, 45, 20, 0.08);
   }

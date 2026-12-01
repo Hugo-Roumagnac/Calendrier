@@ -49,7 +49,7 @@ export function GiftModal({ day, canGoTo, onClose, onNavigate }: Props) {
             animate={{ opacity: 1, y: 0, rotate: -0.6, scale: 1 }}
             exit={{ opacity: 0, y: 30, rotate: 1, scale: 0.97 }}
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-            className="paper-card relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-[22px] px-7 pb-6 pt-8 shadow-paper sm:px-9"
+            className="theme-paper paper-card relative max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-[22px] px-7 pb-6 pt-8 shadow-paper sm:px-9"
           >
             <button
               onClick={onClose}

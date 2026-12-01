@@ -10,7 +10,7 @@ export function TestPanel({ advent }: { advent: Advent }) {
   const sliderValue = test.simulatedDay ?? Math.max(1, realDay);
 
   return (
-    <div className="fixed bottom-4 left-4 z-[65] text-ink">
+    <div className="theme-paper fixed bottom-4 left-4 z-[65] text-ink">
       <AnimatePresence>
         {open && (
           <motion.div

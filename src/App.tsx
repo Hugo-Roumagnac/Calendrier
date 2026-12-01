@@ -8,6 +8,7 @@ import { MobileView } from './components/MobileView';
 import { GiftModal } from './components/GiftModal';
 import { TestPanel } from './components/TestPanel';
 import { Toast, type ToastData } from './components/Toast';
+import { Snowfall } from './components/Snowfall';
 
 /** Délai entre le début de l'ouverture des volets et l'apparition du mot doux. */
 const REVEAL_DELAY = 800;
@@ -72,6 +73,7 @@ export default function App() {
 
   return (
     <>
+      <Snowfall density={isMobile ? 70 : 140} />
       {isMobile ? (
         <MobileView
           advent={advent}
