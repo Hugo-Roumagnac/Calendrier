@@ -1,5 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="8" y="14" width="48" height="44" rx="4" fill="#1F4A39"/>
-  <rect x="28" y="14" width="8" height="44" fill="#C9A35E"/>
-  <path d="M32 14c-6-10-16-8-14-2 2 5 14 2 14 2zm0 0c6-10 16-8 14-2-2 5-14 2-14 2z" fill="#C9A35E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#1D3050"/>
+      <stop offset="1" stop-color="#0D1829"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E8892F" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#FFB45C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" x2="1">
+      <stop offset="0" stop-color="#BE4B33"/>
+      <stop offset="0.62" stop-color="#B0432E"/>
+      <stop offset="0.62" stop-color="#963725"/>
+      <stop offset="1" stop-color="#8C3322"/>
+    </linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C9553B"/>
+      <stop offset="1" stop-color="#A93F2B"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" x2="1">
+      <stop offset="0" stop-color="#245641"/>
+      <stop offset="1" stop-color="#1A4031"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="280" r="190" fill="url(#glow)"/>
+
+  <!-- flocons -->
+  <g fill="#fff">
+    <circle cx="92" cy="110" r="4" opacity=".7"/>
+    <circle cx="420" cy="88" r="3" opacity=".55"/>
+    <circle cx="438" cy="214" r="5" opacity=".6"/>
+    <circle cx="70" cy="262" r="3" opacity=".5"/>
+    <circle cx="150" cy="64" r="2.5" opacity=".5"/>
+    <circle cx="372" cy="150" r="2.5" opacity=".45"/>
+    <circle cx="448" cy="372" r="3" opacity=".4"/>
+    <circle cx="62" cy="400" r="4" opacity=".45"/>
+  </g>
+
+  <!-- ombre -->
+  <ellipse cx="260" cy="410" rx="138" ry="14" fill="#000" opacity=".35"/>
+
+  <!-- corps -->
+  <rect x="140" y="238" width="232" height="168" rx="8" fill="url(#body)"/>
+  <!-- ruban vertical corps -->
+  <rect x="234" y="238" width="44" height="168" fill="url(#ribbon)"/>
+  <!-- ombre du couvercle sur le corps -->
+  <rect x="140" y="238" width="232" height="12" fill="#000" opacity=".18"/>
+
+  <!-- couvercle -->
+  <rect x="124" y="196" width="264" height="50" rx="9" fill="url(#lid)"/>
+  <rect x="230" y="196" width="52" height="50" fill="url(#ribbon)"/>
+  <rect x="124" y="196" width="264" height="6" rx="3" fill="#fff" opacity=".12"/>
+
+  <!-- noeud -->
+  <g fill="#1F4A39">
+    <path d="M256 194 C224 138 164 128 166 166 C168 196 222 200 256 194 Z"/>
+    <path d="M256 194 C288 138 348 128 346 166 C344 196 290 200 256 194 Z"/>
+    <path d="M250 196 L222 236 L238 234 L246 248 L254 198 Z" fill="#1A4031"/>
+    <path d="M262 196 L290 236 L274 234 L266 248 L258 198 Z" fill="#1A4031"/>
+  </g>
+  <path d="M256 192 C232 160 192 156 186 172 C200 168 230 176 256 192 Z" fill="#2E6A51" opacity=".8"/>
+  <path d="M256 192 C280 160 320 156 326 172 C312 168 282 176 256 192 Z" fill="#2E6A51" opacity=".8"/>
+  <rect x="240" y="180" width="32" height="26" rx="9" fill="#245641"/>
+  <!-- liseré doré discret -->
+  <rect x="240" y="180" width="32" height="26" rx="9" fill="none" stroke="#C9A35E" stroke-width="2" opacity=".7"/>
 </svg>

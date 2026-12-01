@@ -1,0 +1,17 @@
+{
+  "name": "Mes Cadeaux · Calendrier de l'Avent",
+  "short_name": "Mes Cadeaux",
+  "description": "Un petit cadeau chaque jour jusqu'à Noël.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0D1829",
+  "theme_color": "#0D1829",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
