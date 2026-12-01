@@ -9,6 +9,8 @@ import { GiftModal } from './components/GiftModal';
 import { TestPanel } from './components/TestPanel';
 import { Toast, type ToastData } from './components/Toast';
 import { Snowfall } from './components/Snowfall';
+import { StickerFlight } from './components/Sticker';
+import { stickerFor } from './data/gifts';
 import { playFor, stopMusic } from './lib/music';
 
 /** Délai entre le début de l'ouverture des volets et l'apparition du mot doux. */
@@ -22,6 +24,7 @@ export default function App() {
   const [modalDay, setModalDay] = useState<number | null>(null);
   const [toast, setToast] = useState<ToastData | null>(null);
   const [shake, setShake] = useState<{ day: number; nonce: number } | null>(null);
+  const [flight, setFlight] = useState<{ day: number; x: number; y: number } | null>(null);
   const [focusDay, setFocusDay] = useState(() => clampDay(advent.currentDay || 1));
 
   const timers = useRef<number[]>([]);
@@ -55,7 +58,17 @@ export default function App() {
       advent.markOpened(day); // déclenche l'animation des volets
       const origin = clientOrigin ? originFromClient(clientOrigin.x, clientOrigin.y) : { x: 0.5, y: 0.45 };
       later(() => celebrate(origin), 380);
-      later(() => setModalDay(day), REVEAL_DELAY);
+      if (stickerFor(day)) {
+        // le sticker jaillit du coffret, puis se pose dans la carte
+        const p = clientOrigin ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+        later(() => setFlight({ day, ...p }), 450);
+        later(() => {
+          setFlight(null);
+          setModalDay(day);
+        }, REVEAL_DELAY + 1100);
+      } else {
+        later(() => setModalDay(day), REVEAL_DELAY);
+      }
     },
     [advent, showToast],
   );
@@ -98,6 +111,7 @@ export default function App() {
         }}
         onNavigate={navigateFromModal}
       />
+      <StickerFlight flight={flight} />
       <Toast toast={toast} />
       {testAccess && <TestPanel advent={advent} />}
     </>

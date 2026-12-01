@@ -23,6 +23,10 @@ export interface Gift {
   link?: string;
   linkLabel?: string;
   music?: string;
+  /** Sticker qui sort du coffret (PNG dans public/stickers/). Appui long pour l'enregistrer. */
+  sticker?: string;
+  /** true = le sticker n'apparaît que sur la version test. */
+  stickerTestOnly?: boolean;
   musicTitle?: string;
   color: BoxColor;
 }
@@ -45,6 +49,8 @@ export const gifts: Gift[] = [
   {
     day: 2,
     color: 'green',
+    sticker: '/stickers/jour2.png',
+    stickerTestOnly: true,
     title: 'Ce que j’aime chez toi',
     message: 'J’aime ta façon de rire avant même la fin de tes propres blagues.',
   },
@@ -193,3 +199,10 @@ export const gifts: Gift[] = [
 ];
 
 export const getGift = (day: number): Gift | undefined => gifts.find((g) => g.day === day);
+
+/** Sticker à afficher pour ce jour (en tenant compte de stickerTestOnly). */
+export const stickerFor = (day: number): string | undefined => {
+  const g = getGift(day);
+  if (!g?.sticker) return undefined;
+  return g.stickerTestOnly && !__TEST_BUILD__ ? undefined : g.sticker;
+};

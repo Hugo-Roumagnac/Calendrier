@@ -66,3 +66,11 @@
     height: 100%;
   }
 }
+
+/* Autorise le menu natif (« Enregistrer dans Photos », « Copier »…) sur les stickers */
+.sticker-save {
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  touch-action: manipulation;
+}

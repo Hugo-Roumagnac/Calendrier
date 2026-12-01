@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { getGift } from '../data/gifts';
 import { TOTAL_DAYS } from '../lib/dates';
 import { MusicPlayer } from './MusicPlayer';
+import { StickerInCard } from './Sticker';
 
 interface Props {
   day: number | null;
@@ -59,6 +60,8 @@ export function GiftModal({ day, canGoTo, onClose, onNavigate }: Props) {
             >
               ✕
             </button>
+
+            <StickerInCard day={gift.day} />
 
             <h2 id="gift-title" className="mb-6 font-serif text-[34px] leading-none text-ink">
               Jour {gift.day}
