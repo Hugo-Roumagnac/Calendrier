@@ -52,7 +52,6 @@ export const gifts: Gift[] = [
     title: 'Notre chat',
     message: 'T’es chaud qu’on appelle notre chat Mouillette ?',
     sticker: '/stickers/jour2-chat.png',
-    stickerTestOnly: true,
     music: '/music/try-try-try.mp3',
     musicTitle: 'Try Try Try · Disiz feat. Kid Cudi',
   },
