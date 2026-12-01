@@ -7,6 +7,8 @@
  *  - coupon   : (optionnel) un « bon pour… » affiché comme un ticket
  *  - imageUrl : (optionnel) une photo — mets le fichier dans /public/photos/ et écris '/photos/nom.jpg'
  *  - link     : (optionnel) un lien (playlist, vidéo…) avec linkLabel pour le texte du bouton
+ *  - music    : (optionnel) musique propre à ce jour, ex. '/music/autre.mp3'
+ *               (sinon : DEFAULT_MUSIC dans src/config.ts, jouée pour tous les coffrets)
  *  - color    : couleur du coffret : 'green' | 'red' | 'kraft' | 'ivory'
  */
 
@@ -20,6 +22,8 @@ export interface Gift {
   imageUrl?: string;
   link?: string;
   linkLabel?: string;
+  music?: string;
+  musicTitle?: string;
   color: BoxColor;
 }
 
@@ -36,7 +40,7 @@ export const gifts: Gift[] = [
     color: 'kraft',
     title: 'Premier petit mot',
     message:
-      "Bienvenue dans ton calendrier de l'Avent.\nChaque jour jusqu'à Noël, un coffret t'attend avec un petit morceau de nous.",
+      '2 ans ensemble, les deux plus belles années de ma vie.\nJe t’aime.',
   },
   {
     day: 2,

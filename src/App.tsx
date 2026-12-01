@@ -9,6 +9,7 @@ import { GiftModal } from './components/GiftModal';
 import { TestPanel } from './components/TestPanel';
 import { Toast, type ToastData } from './components/Toast';
 import { Snowfall } from './components/Snowfall';
+import { playFor, stopMusic } from './lib/music';
 
 /** Délai entre le début de l'ouverture des volets et l'apparition du mot doux. */
 const REVEAL_DELAY = 800;
@@ -46,6 +47,7 @@ export default function App() {
         showToast(lockedMessage(day));
         return;
       }
+      playFor(day); // lancé directement dans le clic, sinon les téléphones bloquent le son
       if (advent.isOpened(day)) {
         setModalDay(day);
         return;
@@ -61,6 +63,7 @@ export default function App() {
   const navigateFromModal = useCallback(
     (day: number) => {
       setFocusDay(day);
+      playFor(day);
       if (advent.isOpened(day)) {
         setModalDay(day);
       } else {
@@ -89,7 +92,10 @@ export default function App() {
       <GiftModal
         day={modalDay}
         canGoTo={advent.isUnlocked}
-        onClose={() => setModalDay(null)}
+        onClose={() => {
+          setModalDay(null);
+          stopMusic();
+        }}
         onNavigate={navigateFromModal}
       />
       <Toast toast={toast} />

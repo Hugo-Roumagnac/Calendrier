@@ -46,7 +46,7 @@ export function MobileView({ advent, day, onDayChange, shake, onSelect }: Props)
         Votre calendrier de l’Avent
       </p>
 
-      {/* Coffret 3D + petit mot (swipe gauche/droite pour changer de jour) */}
+      {/* Coffret 3D (swipe gauche/droite pour changer de jour) */}
       <section
         className="relative mt-1 h-[44dvh] min-h-[300px]"
         onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
@@ -66,24 +66,6 @@ export function MobileView({ advent, day, onDayChange, shake, onSelect }: Props)
           onSelect={onSelect}
         />
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center">
-        <AnimatePresence mode="wait">
-          <motion.button
-            key={`${day}-${opened}`}
-            onClick={openFromButton}
-            initial={{ opacity: 0, y: 14, rotate: -6 }}
-            animate={{ opacity: 1, y: 0, rotate: -3 }}
-            exit={{ opacity: 0, y: 8, rotate: -1 }}
-            transition={{ type: 'spring', stiffness: 260, damping: 24, delay: opened ? 0.35 : 0.1 }}
-            className="theme-paper paper-note pointer-events-auto w-[58%] max-w-[230px] px-4 pb-5 pt-4 text-center"
-          >
-            <span className="block font-serif text-[17px] leading-tight text-ink">
-              {opened ? gift.title : 'Un petit mot doux pour aujourd’hui…'}
-            </span>
-            {!unlocked && <span className="mt-1 block text-[11px] text-muted">encore un peu de patience</span>}
-          </motion.button>
-        </AnimatePresence>
-        </div>
       </section>
 
       {/* Jour */}

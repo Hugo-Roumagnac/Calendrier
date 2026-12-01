@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { getGift } from '../data/gifts';
 import { TOTAL_DAYS } from '../lib/dates';
+import { MusicPlayer } from './MusicPlayer';
 
 interface Props {
   day: number | null;
@@ -73,6 +74,8 @@ export function GiftModal({ day, canGoTo, onClose, onNavigate }: Props) {
             )}
 
             <p className="whitespace-pre-line font-serif text-[21px] leading-snug text-ink">{gift.message}</p>
+
+            <MusicPlayer day={gift.day} />
 
             {gift.coupon && (
               <div className="mt-6 rounded-xl border border-dashed border-gold/70 bg-[#fbf3e3] px-5 py-4 text-center">

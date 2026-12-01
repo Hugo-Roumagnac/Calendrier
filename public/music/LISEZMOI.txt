@@ -1,0 +1,4 @@
+Dépose ici le fichier audio nommé exactement : moon.mp3
+(Moon (And It Went Like) - Kid Francescoli)
+Pour une musique différente selon le jour, ajoute d'autres fichiers ici
+et indique-les avec le champ music dans src/data/gifts.ts.
