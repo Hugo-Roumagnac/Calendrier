@@ -17,7 +17,11 @@ const DEFAULT_TEST: TestSettings = { simulatedDay: null, unlockAll: __TEST_BUILD
 
 /** État central : coffrets ouverts, date effective, réglages du Mode Test. */
 export function useAdvent() {
-  const [opened, setOpened] = useState<number[]>(() => readJSON<number[]>(STORAGE_KEYS.opened, []));
+  // Version test : rien n'est mémorisé, les coffrets se referment à chaque actualisation.
+  // Production : les coffrets ouverts sont gardés dans le localStorage.
+  const [opened, setOpened] = useState<number[]>(() =>
+    __TEST_BUILD__ ? [] : readJSON<number[]>(STORAGE_KEYS.opened, []),
+  );
   // En production, les réglages de test sont ignorés : la vraie date fait toujours foi.
   const [test, setTest] = useState<TestSettings>(() =>
     TEST_TOOLS_ENABLED
@@ -37,7 +41,9 @@ export function useAdvent() {
     };
   }, []);
 
-  useEffect(() => writeJSON(STORAGE_KEYS.opened, opened), [opened]);
+  useEffect(() => {
+    if (!__TEST_BUILD__) writeJSON(STORAGE_KEYS.opened, opened);
+  }, [opened]);
   useEffect(() => writeJSON(STORAGE_KEYS.test, test), [test]);
 
   const currentDay = test.simulatedDay ?? realDay;
