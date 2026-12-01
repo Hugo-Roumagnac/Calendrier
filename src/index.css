@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-linen font-sans text-ink antialiased;
+    background-image:
+      radial-gradient(1200px 600px at 15% -10%, rgba(255, 255, 255, 0.7), transparent 60%),
+      radial-gradient(900px 500px at 110% 110%, rgba(222, 205, 175, 0.35), transparent 60%);
+    background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  canvas {
+    touch-action: pan-y;
+  }
+}
+
+@layer components {
+  /* Carte de la modale : papier ivoire avec un léger grain */
+  .paper-card {
+    background-color: #fffdf8;
+    background-image:
+      radial-gradient(rgba(140, 110, 60, 0.05) 1px, transparent 1px),
+      linear-gradient(180deg, #fffdf8, #fbf6ec);
+    background-size: 3px 3px, 100% 100%;
+  }
+
+  /* Petit papier plié sous le coffret (vue mobile) */
+  .paper-note {
+    position: relative;
+    background: linear-gradient(175deg, #fffaf0 0%, #f6ecd9 100%);
+    border-radius: 3px;
+    box-shadow:
+      0 1px 1px rgba(60, 45, 20, 0.08),
+      0 10px 24px -10px rgba(60, 45, 20, 0.4);
+  }
+  .paper-note::after {
+    /* coin corné */
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    background: linear-gradient(135deg, #e9dcc2 0%, #e9dcc2 50%, #f6f3ec 50%);
+    border-top-left-radius: 3px;
+    box-shadow: -2px -2px 4px rgba(60, 45, 20, 0.08);
+  }
+}
