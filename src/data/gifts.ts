@@ -49,10 +49,12 @@ export const gifts: Gift[] = [
   {
     day: 2,
     color: 'green',
-    sticker: '/stickers/jour2.png',
+    title: 'Notre chat',
+    message: 'T’es chaud qu’on appelle notre chat Mouillette ?',
+    sticker: '/stickers/jour2-chat.png',
     stickerTestOnly: true,
-    title: 'Ce que j’aime chez toi',
-    message: 'J’aime ta façon de rire avant même la fin de tes propres blagues.',
+    music: '/music/try-try-try.mp3',
+    musicTitle: 'Try Try Try · Disiz feat. Kid Cudi',
   },
   {
     day: 3,
