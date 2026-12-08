@@ -4,6 +4,8 @@ import { getGift } from '../data/gifts';
 import { TOTAL_DAYS } from '../lib/dates';
 import { MusicPlayer } from './MusicPlayer';
 import { StickerInCard } from './Sticker';
+import { PuzzleGame } from './games/PuzzleGame';
+import { FlappyLego } from './games/FlappyLego';
 
 interface Props {
   day: number | null;
@@ -77,6 +79,9 @@ export function GiftModal({ day, canGoTo, onClose, onNavigate }: Props) {
             )}
 
             <p className="whitespace-pre-line font-serif text-[21px] leading-snug text-ink">{gift.message}</p>
+
+            {gift.game === 'puzzle' && gift.puzzleImage && <PuzzleGame day={gift.day} image={gift.puzzleImage} />}
+            {gift.game === 'flappy' && <FlappyLego />}
 
             <MusicPlayer day={gift.day} />
 

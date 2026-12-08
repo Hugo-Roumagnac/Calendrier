@@ -10,6 +10,7 @@
  *  - music    : (optionnel) musique propre à ce jour, ex. '/music/autre.mp3'
  *               (sinon : DEFAULT_MUSIC dans src/config.ts, jouée pour tous les coffrets)
  *  - color    : couleur du coffret : 'green' | 'red' | 'kraft' | 'ivory'
+ *  - game     : (optionnel) mini-jeu dans la carte : 'puzzle' (avec puzzleImage) | 'flappy'
  */
 
 export type BoxColor = 'green' | 'red' | 'kraft' | 'ivory';
@@ -28,6 +29,10 @@ export interface Gift {
   /** true = le sticker n'apparaît que sur la version test. */
   stickerTestOnly?: boolean;
   musicTitle?: string;
+  /** Mini-jeu affiché dans la carte. */
+  game?: 'puzzle' | 'flappy';
+  /** Photo à reconstituer quand game = 'puzzle' (carrée de préférence). */
+  puzzleImage?: string;
   color: BoxColor;
 }
 
@@ -58,42 +63,51 @@ export const gifts: Gift[] = [
   {
     day: 3,
     color: 'kraft',
-    title: 'Un bon pour…',
-    message: 'Aujourd’hui, c’est toi qui choisis.',
-    coupon: 'Bon pour un petit-déjeuner au lit, quand tu veux',
+    title: 'Le puzzle',
+    message: 'Réussis le puzzle du love bébé',
+    game: 'puzzle',
+    puzzleImage: '/photos/jour3-puzzle.jpg',
+    music: '/music/my-baby.mp3',
+    musicTitle: 'My Baby',
   },
   {
     day: 4,
     color: 'red',
-    title: 'Notre premier souvenir',
-    message: 'Tu te souviens de la première fois qu’on s’est vus ? Moi oui, dans les moindres détails.',
+    title: 'Le sac',
+    message: 'Mec, guette le sac que j’ai dans les mains',
+    music: '/music/gta-san-andreas.mp3',
+    musicTitle: 'GTA San Andreas · Theme Song',
   },
   {
     day: 5,
     color: 'ivory',
-    title: 'Une chanson',
-    message: 'Celle-ci me fait penser à toi à chaque fois.',
-    link: 'https://open.spotify.com/',
-    linkLabel: 'Écouter la chanson',
+    title: 'Partie de cartes',
+    message: 'On jouerait pas aux cartes ?',
+    music: '/music/josman-xs.mp3',
+    musicTitle: 'XS · Josman',
   },
   {
     day: 6,
-    color: 'kraft',
-    title: 'Petit rappel',
-    message: 'Tu es bien plus forte que tu ne le crois. Et bien plus belle que tu ne le vois.',
+    color: 'green',
+    title: 'Flappy LEGO',
+    message: 'Chaud on fait les LEGO mon p’tit chou',
+    game: 'flappy',
   },
   {
     day: 7,
     color: 'red',
-    title: 'Un bon pour…',
-    message: 'Valable ce soir, ou n’importe quel soir où tu en as besoin.',
-    coupon: 'Bon pour un massage de 20 minutes',
+    title: 'Les livres',
+    message: 'Faut qu’on lise ces livres',
+    imageUrl: '/photos/jour7-livres.jpg',
   },
   {
     day: 8,
     color: 'ivory',
-    title: 'Un rêve à deux',
-    message: 'Un jour, on ira voir les aurores boréales. Juste toi, moi et un grand plaid.',
+    title: 'Le sac',
+    message: 'Guette dans mon sac',
+    imageUrl: '/photos/jour8-apero.jpg',
+    music: '/music/englishman-in-new-york.mp3',
+    musicTitle: 'Englishman In New York · Sting',
   },
   {
     day: 9,
